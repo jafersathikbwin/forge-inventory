@@ -48,7 +48,7 @@ Stock checks and deductions run inside a database transaction with row locks, so
 | Authorization | spatie/laravel-permission |
 | PDF generation | barryvdh/laravel-dompdf |
 | Frontend | Blade, Tailwind CSS 3, Alpine.js, Vite, Chart.js (CDN) |
-| Database | Any database supported by Laravel (SQLite by default; MySQL, MariaDB, PostgreSQL and SQL Server are configured in `config/database.php`) |
+| Database | MySQL (the automated tests use in-memory SQLite; other databases supported by Laravel are configured in `config/database.php`) |
 | Testing | PHPUnit |
 
 ## Architecture
@@ -94,7 +94,7 @@ A product BOM line points at a material. A raw material is used as-is; a composi
 - PHP 8.2 or newer with the extensions required by Laravel
 - Composer
 - Node.js and npm
-- A database supported by Laravel
+- A MySQL database
 
 ### Installation
 
@@ -107,13 +107,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Configure the database in `.env`. For the default SQLite setup, create the database file first:
-
-```bash
-touch database/database.sqlite
-```
-
-Then create the schema, seed the roles and demo users, link public storage and build the frontend:
+Create an empty MySQL database (for example `forge_inventory`) and set the `DB_*` values in `.env`. Then create the schema, seed the roles and demo users, link public storage and build the frontend:
 
 ```bash
 php artisan migrate --seed
